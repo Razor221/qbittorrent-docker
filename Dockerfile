@@ -16,14 +16,14 @@ RUN apk add --no-cache \
 
 WORKDIR /build
 
-# 1. Download and copy Boost 1.92.0 headers directly into /usr/local/include
-RUN curl -fLO https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.gz \
-    && tar -xzf boost-1.92.0-b2-nodocs.tar.gz \
+# 1. Download and copy Boost 1.93.0 headers directly into /usr/local/include
+RUN curl -fLO https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.gz \
+    && tar -xzf boost-1.93.0-b2-nodocs.tar.gz \
     && mkdir -p /usr/local/include \
-    && cp -r boost-1.92.0/boost /usr/local/include/ \
-    && rm -rf boost-1.92.0*
+    && cp -r boost-1.93.0/boost /usr/local/include/ \
+    && rm -rf boost-1.93.0*
 
-# 2. Clone & compile your libtorrent fork statically against Boost 1.92.0
+# 2. Clone & compile your libtorrent fork statically against Boost 1.93.0
 RUN git clone --recurse-submodules https://github.com/Razor221/libtorrent.git \
     && cd libtorrent \
     && cmake -B build -G Ninja \
@@ -36,8 +36,8 @@ RUN git clone --recurse-submodules https://github.com/Razor221/libtorrent.git \
     && cd .. \
     && rm -rf libtorrent
 
-# 3. Clone & compile qBittorrent release-5.3.0 in headless mode
-RUN git clone --branch release-5.3.1 --single-branch https://github.com/qbittorrent/qBittorrent.git \
+# 3. Clone & compile qBittorrent release-5.3.2 in headless mode
+RUN git clone --branch release-5.3.2 --single-branch https://github.com/qbittorrent/qBittorrent.git \
     && cd qBittorrent \
     && cmake -B build -G Ninja \
         -DCMAKE_BUILD_TYPE=Release \
